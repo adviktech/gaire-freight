@@ -1,0 +1,65 @@
+@font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(/fonts/barlow-condensed-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:100 1000;font-display:swap;src:url(/fonts/dm-sans-latin-wght-normal.woff2) format("woff2")}
+/* Metric-matched fallbacks keep the layout still while the web fonts load. */
+@font-face{font-family:"Barlow Fallback";src:local("Arial Narrow"),local("HelveticaNeue-CondensedBold"),local("Arial");size-adjust:94%;ascent-override:106%;descent-override:21%;line-gap-override:0%}
+@font-face{font-family:"DM Fallback";src:local("Arial");size-adjust:103%;ascent-override:96%;descent-override:30%;line-gap-override:0%}
+
+:root{
+  /* Brand: the logo's three colors and nothing else */
+  --green:#36b36f;           /* logo green: actions, fills, the arrow. Pair with black text */
+  --green-lit:#5ccb8f;
+  --black:#0b0d0c;
+  --white:#fff;
+
+  /* Surfaces: day */
+  --ground:#fff;
+  --ground-2:#f1f4f2;
+  --surface:#fff;
+  --panel-bg:#0b0d0c;        /* black panels: signs, map, footer */
+  --ink:#0b0d0c;
+  --muted:#4b534f;
+  --rule:#d3d9d5;
+  --field-line:#717a75;
+  --accent:#14743f;          /* the logo green, darkened to pass contrast as text on white */
+  --error:#a3210f;
+  --focus:#0b0d0c;
+
+  /* Type */
+  --display:"Barlow Condensed","Barlow Fallback","Arial Narrow",sans-serif;
+  --text:"DM Sans","DM Fallback",system-ui,sans-serif;
+  --t-hero:clamp(2.7rem,1.35rem + 4.6vw,5.6rem);
+  --t-1:clamp(3rem,1.6rem + 5.6vw,6.6rem);
+  --t-2:clamp(2.2rem,1.5rem + 2.7vw,4rem);
+  --t-3:clamp(1.55rem,1.3rem + .9vw,2.1rem);
+  --t-lead:clamp(1.15rem,1.05rem + .45vw,1.45rem);
+
+  /* Space and shape */
+  --gutter:clamp(20px,4.4vw,64px);
+  --section:clamp(72px,9.5vw,144px);
+  --r-sign:clamp(8px,.8vw,12px);
+  --r-plate:6px;
+  --header:72px;
+  --hang:26px;               /* extra header height at the top of a page, so the logo lettering is readable */
+
+  --ease:cubic-bezier(.2,.75,.2,1);
+  color-scheme:light;
+}
+:root[data-theme=night]{
+  --ground:#0b0d0c;
+  --ground-2:#161a18;
+  --surface:#161a18;
+  --panel-bg:#1a1f1c;
+  --ink:#f3f6f4;
+  --muted:#a9b3ad;
+  --rule:#333b37;
+  --field-line:#87918b;
+  --accent:#5ccb8f;
+  --error:#ff9c8a;
+  --focus:#fff;
+  color-scheme:dark;
+}
+/* Any black area: white text, light green accents, white focus ring */
+.on-black{--ink:#fff;--muted:#b4beb8;--rule:#333b37;--accent:#5ccb8f;--focus:#fff;--ground-2:#1a1f1c;background:var(--black);color:var(--white)}
+@media (max-width:900px){:root{--header:64px;--hang:18px}}

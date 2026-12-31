@@ -1,0 +1,13 @@
+{
+  "name": "gaire-freight-line-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Gaire Freight Line website. Static, zero runtime dependencies.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && node serve.mjs",
+    "dev": "node serve.mjs --watch"
+  }
+}
